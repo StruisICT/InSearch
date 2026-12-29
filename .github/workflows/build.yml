@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: write # attach assets to releases on tags
+  contents: read
   actions: read # SignPath downloads the build artifact via the Actions API
 
 jobs:
@@ -33,6 +33,9 @@ jobs:
     name: build windows exe
     needs: check
     runs-on: windows-latest
+    permissions:
+      contents: write # attach assets to releases on tags
+      actions: read # SignPath downloads the build artifact
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable

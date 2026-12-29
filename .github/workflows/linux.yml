@@ -12,12 +12,14 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: write # attach assets to releases on tags
+  contents: read
 
 jobs:
   linux:
     name: build linux tarball
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # attach assets to releases on tags
     steps:
       - uses: actions/checkout@v4
 

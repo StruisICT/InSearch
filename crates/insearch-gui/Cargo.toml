@@ -45,6 +45,8 @@ winreg = "0.56"
 windows = { version = "0.62", features = [
     "Win32_Foundation",
     "Win32_Networking_WinHttp",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
 ] }
 
 # Windows-only: embed the app manifest (DPI awareness, common controls).

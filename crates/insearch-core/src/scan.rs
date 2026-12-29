@@ -871,17 +871,18 @@ pub fn looks_hidden(path: &Path) -> bool {
         matches!(c, std::path::Component::Normal(n)
             if n.to_str().is_some_and(|s| s.starts_with('.') && s != "." && s != ".."))
     });
-    if dotted {
-        return true;
-    }
-    #[cfg(windows)]
-    {
-        use std::os::windows::fs::MetadataExt;
-        const FILE_ATTRIBUTE_HIDDEN: u32 = 0x2;
-        if let Ok(m) = std::fs::metadata(path) {
-            return m.file_attributes() & FILE_ATTRIBUTE_HIDDEN != 0;
-        }
-    }
+    dotted || has_hidden_attribute(path)
+}
+
+#[cfg(windows)]
+fn has_hidden_attribute(path: &Path) -> bool {
+    use std::os::windows::fs::MetadataExt;
+    const FILE_ATTRIBUTE_HIDDEN: u32 = 0x2;
+    std::fs::metadata(path).is_ok_and(|m| m.file_attributes() & FILE_ATTRIBUTE_HIDDEN != 0)
+}
+
+#[cfg(not(windows))]
+fn has_hidden_attribute(_path: &Path) -> bool {
     false
 }
 
